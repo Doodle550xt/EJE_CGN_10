@@ -1,0 +1,37 @@
+<app-header></app-header>
+<div class="flex w-full h-screen flex-col items-start p-4 space-y-6 ">
+    <div class="w-full overflow-x-auto">
+        <table class="min-w-full bg-white shadow-lg rounded-xl border border-gray-200">
+            <thead class="bg-gray-100 border-b border-gray-200">
+                <tr>
+                    <th class="px-6 py-3 text-left text-gray-600 font-medium">ID</th>
+                    <th class="px-6 py-3 text-left text-gray-600 font-medium">Nombre</th>
+                    <th class="px-6 py-3 text-left text-gray-600 font-medium">Experiencia</th>
+                    <th class="px-6 py-3 text-left text-gray-600 font-medium">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (entrenador of entrenadores; track entrenador.id) {
+                <tr class="bg-white border-b border-gray-200 hover:bg-gray-50 transition-colors duration-200">
+                    <th scope="row" class="px-6 py-4 font-medium text-gray-800 whitespace-nowrap">
+                        {{entrenador.id}}
+                    </th>
+                    <td class="px-6 py-4 text-gray-700"> {{entrenador.nombre}}</td>
+                    <td class="px-6 py-4 text-gray-700"> {{entrenador.experiencia}}</td>
+                    <td class="px-6 py-4 flex space-x-2">
+                        <button [routerLink]="['/entrenadores/eliminar',entrenador.id]"
+                            class="text-white  bg-red-500  hover:bg-red-400 cursor-pointer font-medium rounded-xl text-sm px-4 py-2 transition-all duration-200">
+                            Eliminar
+                        </button>
+                        <button [routerLink]="['/entrenadores/editar',entrenador.id]"
+                            class="text-white  bg-zinc-500  hover:bg-zinc-400 cursor-pointer font-medium rounded-xl text-sm px-4 py-2 transition-all duration-200">
+                            Editar
+                        </button>
+                    </td>
+                </tr>
+                }
+
+            </tbody>
+        </table>
+    </div>
+</div>

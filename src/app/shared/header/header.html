@@ -1,0 +1,25 @@
+<div class="flex  justify-between px-4 py-2">
+    <p class="text-gray-800 text-2xl font-semibold">
+        Listado de entrenadores
+    </p>
+
+    <div class="flex gap-2 ms-10">
+        <button
+            class="text-white bg-green-500 hover:bg-green-400 cursor-pointer font-medium rounded-xl text-sm px-4 py-2 transition-all duration-200"
+            (click)="agregar()">
+            Agregar
+        </button>
+
+        <button
+            class="text-white bg-sky-500 hover:bg-sky-400 cursor-pointer font-medium rounded-xl text-sm px-4 py-2 transition-all duration-200"
+            (click)="listar()">
+            Listado
+        </button>
+
+        <button
+            class="text-white bg-yellow-500 hover:bg-yellow-400 cursor-pointer font-medium rounded-xl text-sm px-4 py-2 transition-all duration-200"
+            (click)="logout()">
+            Cerrar Sesión
+        </button>
+    </div>
+</div>
